@@ -1,4 +1,4 @@
-# 实践课 3：Pi Agent 源码安装与编译
+﻿# 实践课 3：Pi Agent 源码安装与编译
 
 - 姓名：马轩
 - 班级：软件一班
@@ -266,7 +266,7 @@ node .\packages\coding-agent\dist\bundle\cli.js --version
 EXIT=0
 ```
 
-![S6 本地源码入口和真实模型回复](images/S6-local-source.png)
+![S6 本地源码入口和真实模型回复](images/S6-local-source-cn.png)
 
 因此：
 
@@ -315,4 +315,5 @@ EXIT=0
 - 小组仓库：https://github.com/RoxyOS-i/pi-hunnu-2026
 - 个人报告仓库：https://github.com/RoxyMax1173/pi-agent-assignment-03
 - 课程 Issue：审核通过后再提交
+
 
