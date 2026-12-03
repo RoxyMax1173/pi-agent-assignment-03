@@ -1,4 +1,4 @@
-# 实践课 3：Pi Agent 源码安装与编译
+﻿# 实践课 3：Pi Agent 源码安装与编译
 
 - 姓名：马轩
 - 班级：软件一班
@@ -157,7 +157,7 @@ Fetching models.dev catalog...
 
 该步骤需要访问外部模型目录接口。当前终端网络无法完成该请求，构建长时间没有继续，因此第一次 `npm run build` 没有完成。
 
-![S5c 第一次构建停在模型目录请求](images/S5c-catalog-stall.png)
+![S5c 第一次构建停在模型目录请求](images/S5c-catalog-stall-v2.png)
 
 ### 2. 解决方式
 
@@ -319,3 +319,4 @@ Use /login to log into a provider via OAuth or API key.
 - 小组仓库：https://github.com/RoxyOS-i/pi-hunnu-2026
 - 个人报告仓库：https://github.com/RoxyMax1173/pi-agent-assignment-03
 - 课程 Issue：审核通过后再提交
+
