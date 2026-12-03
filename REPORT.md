@@ -316,17 +316,14 @@ EXIT=0
 - 网络恢复后，完整的 `npm run build` 构建成功；
 - `dist/bundle/cli.js` 存在且版本为 1.5.2；
 - `pi-test.bat --version` 本地源码入口验证；
-- 使用 DeepSeek `deepseek-flash` 完成一次真实模型问答，退出码 0。
-
-尚未完成：
-
-- 课程 Issue 待审核通过后提交。
+- 使用 DeepSeek `deepseek-flash` 完成一次真实模型问答，退出码 0；
+- 已提交课程 Issue。
 
 ## 八、提交信息
 
 - 小组仓库：https://github.com/RoxyOS-i/pi-hunnu-2026
 - 个人报告仓库：https://github.com/RoxyMax1173/pi-agent-assignment-03
-- 课程 Issue：审核通过后再提交
+- 课程 Issue：https://github.com/hunnuOpenSourceSoftware2026/assignments/issues/520
 
 
 
