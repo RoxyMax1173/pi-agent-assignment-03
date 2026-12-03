@@ -1,4 +1,4 @@
-﻿# 实践课 3：Pi Agent 源码安装与编译
+# 实践课 3：Pi Agent 源码安装与编译
 
 - 姓名：马轩
 - 班级：软件一班
@@ -8,6 +8,28 @@
 - 实验日期：2026-11-26
 
 ## 一、实验环境
+
+在仓库根目录执行：
+
+```powershell
+node --version
+npm --version
+git --version
+```
+
+实际结果：
+
+```text
+Node.js  v24.18.0
+npm      11.16.0
+Git      2.45.1.windows.1
+```
+
+根项目 `package.json` 的 `engines.node` 要求：
+
+```json
+"node": ">=22.19.0"
+```
 
 当前 Node.js 24.18.0 满足要求。
 
@@ -27,7 +49,24 @@ E:\Pi-Agent\pi-hunnu-2026
 git clone --depth 1 --branch main https://github.com/RoxyOS-i/pi-hunnu-2026.git
 ```
 
+检查源码来源和版本：
 
+```powershell
+Get-Location
+git remote -v
+git branch --show-current
+git rev-parse HEAD
+git status --short
+```
+
+实际结果：
+
+```text
+Path:   E:\Pi-Agent\pi-hunnu-2026
+origin: https://github.com/RoxyOS-i/pi-hunnu-2026.git
+branch: main
+commit: c3cc91632d0a1950fb122605b190233f2aa0006e
+status: 工作区干净
 ```
 
 ![S2 源码目录、远端、分支、提交号](images/S2-clone.png)
@@ -96,13 +135,49 @@ found 0 vulnerabilities
 EXIT=0
 ```
 
+命令作用说明：
+
+- 从根目录安装，读取根 `package.json` 和 `package-lock.json`，按锁文件解析版本；
+- 依赖安装到仓库根目录的 `node_modules`，并为 `packages/*`、`apps/*` 等 workspace 建立本地链接；
+- `--ignore-scripts` 跳过安装阶段自动执行的 `postinstall`、`prepare` 等生命周期脚本，不影响后续手动执行 `npm run build`；
+- 没有使用 `-g`，所以不会把当前源码安装成全局 `pi` 命令；
+- `deprecated`、`EBADENGINE`、`vulnerabilities` 是警告或审计信息，不等于安装命令失败；本次最终 `EXIT=0`。
+
+截图中复跑时额外使用了 `--no-audit --no-fund`，用于跳过 npm 审计和 funding 输出，避免等待网络；首次安装结果仍为上面的 333 个包、0 个漏洞。
 
 ![S4 依赖安装结束输出](images/S4-install.png)
 
 ## 五、本地编译与产物验证
 
+### 1. 第一次 `npm run build` 遇到的问题
 
-校验：
+首次在根目录执行：
+
+```powershell
+npm run build
+```
+
+构建进入 `packages/ai` 后停在：
+
+```text
+Fetching models.dev catalog...
+```
+
+随后出现：
+
+```text
+TypeError: terminated
+BodyTimeoutError: Body Timeout Error
+npm error code 1
+```
+
+失败点是 `packages/ai` 的 `generate-models`，不是 TypeScript 编译。
+
+![S5c 第一次构建停在模型目录请求](images/S5c-catalog-stall-v2.png)
+
+### 2. 解决与重试
+
+先检查模型数据，并执行离线构建，确认本地编译链本身可用：
 
 ```powershell
 cd packages\ai
@@ -115,19 +190,33 @@ npm run check:model-data
 Generated model data is valid.
 ```
 
-再回到根目录执行：
+再回到根目录：
 
 ```powershell
 npm run build:offline
 ```
 
+该命令复用已有模型数据，构建成功。
+
+网络恢复后，再次在根目录执行完整的 `npm run build`，这次模型目录和构建都成功：
+
+```text
+Fetching models.dev catalog...
+Fetching models.dev decision models...
+Fetching NVIDIA NIM models...
+Fetching OpenRouter models...
+Fetching Vercel AI Gateway models...
+Fetching Radius models...
+Built packages\coding-agent\dist\bundle (84 files, 9.4 MiB)
+EXIT=0
+```
 
 ### 3. 构建结果
 
-构建结束：
+最终完整构建结束：
 
 ```text
-Built packages\coding-agent\dist\bundle (84 files, 9.3 MiB)
+Built packages\coding-agent\dist\bundle (84 files, 9.4 MiB)
 EXIT=0
 ```
 
@@ -224,18 +313,20 @@ EXIT=0
 - `npm install --ignore-scripts`；
 - 模型数据校验；
 - `npm run build:offline` 构建成功；
+- 网络恢复后，完整的 `npm run build` 构建成功；
 - `dist/bundle/cli.js` 存在且版本为 1.5.2；
 - `pi-test.bat --version` 本地源码入口验证；
 - 使用 DeepSeek `deepseek-flash` 完成一次真实模型问答，退出码 0。
 
 尚未完成：
 
-- 重新执行一次不依赖预置模型数据的全新 `npm run build`（需要能访问 models.dev 的网络环境）。
+- 课程 Issue 待审核通过后提交。
 
 ## 八、提交信息
 
 - 小组仓库：https://github.com/RoxyOS-i/pi-hunnu-2026
 - 个人报告仓库：https://github.com/RoxyMax1173/pi-agent-assignment-03
 - 课程 Issue：审核通过后再提交
+
 
 
