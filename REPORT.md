@@ -255,13 +255,13 @@ node .\packages\coding-agent\dist\bundle\cli.js --version
 在终端中配置 DeepSeek provider 的 API Key（Key 不写入报告），然后运行：
 
 ```powershell
-.\pi-test.bat --provider deepseek --model deepseek-flash --print --no-tools "Explain source vs build artifact in one sentence. Do not modify files."
+.\pi-test.bat --provider deepseek --model deepseek-flash --print --no-tools "请用中文简要介绍湖南师范大学，200字以内。只回答问题，不修改文件。"
 ```
 
 实际输出：
 
 ```text
-Source is the human-authored code you edit (e.g. `packages/*/src`), while a build artifact is machine-generated output derived from that source and never edited by hand.
+湖南师范大学位于长沙，前身为1938年创立的国立师范学院，是国家“211工程”和“双一流”建设高校。学校以教师教育为特色，文理基础学科实力较强，现有多个校区，涵盖哲、经、法、教、文、史、理、工、医、管、艺等学科门类，是湖南省属重点综合性师范大学。
 
 EXIT=0
 ```
@@ -271,7 +271,7 @@ EXIT=0
 因此：
 
 - `pi-test.bat` 启动的是本地源码对应的 CLI；
-- 本次使用 DeepSeek 的 `deepseek-flash` 模型完成了一次真实问答；
+- 本次使用 DeepSeek 的 `deepseek-flash` 模型完成了一次中文问答（湖南师范大学介绍）；
 - 模型回复内容和 `EXIT=0` 说明源码入口、provider 配置和模型调用都能正常工作。
 
 ### 3. 如何确保运行的是本地源码
