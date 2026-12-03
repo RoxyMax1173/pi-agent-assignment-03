@@ -1,4 +1,4 @@
-﻿# 实践课 3：Pi Agent 源码安装与编译
+# 实践课 3：Pi Agent 源码安装与编译
 
 - 姓名：马轩
 - 班级：软件一班
@@ -250,33 +250,29 @@ node .\packages\coding-agent\dist\bundle\cli.js --version
 
 说明 `pi-test.bat` 能启动本地源码对应的 CLI。
 
-### 2. 非交互模式尝试
+### 2. 真实模型会话
+
+在终端中配置 DeepSeek provider 的 API Key（Key 不写入报告），然后运行：
 
 ```powershell
-.\pi-test.bat --print --no-tools "Explain source vs build artifact in one sentence."
+.\pi-test.bat --provider deepseek --model deepseek-flash --print --no-tools "Explain source vs build artifact in one sentence. Do not modify files."
 ```
 
-当前环境没有配置模型 API Key，输出：
+实际输出：
 
 ```text
-No API key found for the selected model.
-Use /login to log into a provider via OAuth or API key.
+Source is the human-authored code you edit (e.g. `packages/*/src`), while a build artifact is machine-generated output derived from that source and never edited by hand.
+
+EXIT=0
 ```
 
-![S6 本地源码入口和无 API Key 提示](images/S6-local-source.png)
+![S6 本地源码入口和真实模型回复](images/S6-local-source.png)
 
 因此：
 
-- **本地源码程序启动成功**；
-- **模型调用没有完成**，原因是当前账号没有可用的 provider 凭据，而不是编译失败。
-
-要完成一次真实模型会话，需要先执行：
-
-```powershell
-.\pi-test.bat
-```
-
-在 Pi 中执行 `/login`，或配置对应 provider 的 API Key 后再发送问题。
+- `pi-test.bat` 启动的是本地源码对应的 CLI；
+- 本次使用 DeepSeek 的 `deepseek-flash` 模型完成了一次真实问答；
+- 模型回复内容和 `EXIT=0` 说明源码入口、provider 配置和模型调用都能正常工作。
 
 ### 3. 如何确保运行的是本地源码
 
@@ -292,7 +288,7 @@ Use /login to log into a provider via OAuth or API key.
 | GitHub 连接不稳定 | `git clone` 偶尔 `Failed to connect`/连接重置 | 重试 `git clone`，必要时用 codeload 压缩包获取源码 |
 | PowerShell 执行策略 | `npm.ps1` 被禁止运行 | 使用 `npm.cmd` 执行 npm 命令 |
 | 模型目录接口不可达 | `npm run build` 停在 `Fetching models.dev catalog...` | 从同版本 npm 包取出模型数据，`check:model-data` 通过后执行 `build:offline` |
-| 无模型凭据 | `No API key found for the selected model` | 需要 `/login` 或配置 provider API Key；本次先记录为未完成项 |
+| 无模型凭据 | `No API key found for the selected model` | 配置 DeepSeek provider 的 `DEEPSEEK_API_KEY` 后，用 `deepseek-flash` 完成真实问答 |
 
 其中第三个问题是本次构建的核心困难：`npm run build` 的失败点不在 TypeScript 编译，而在 `ai` 包的模型目录生成阶段；把“源码能否编译”和“外部模型目录接口是否可达”分开记录，才能避免误判。
 
@@ -307,11 +303,11 @@ Use /login to log into a provider via OAuth or API key.
 - 模型数据校验；
 - `npm run build:offline` 构建成功；
 - `dist/bundle/cli.js` 存在且版本为 1.5.2；
-- `pi-test.bat --version` 本地源码入口验证。
+- `pi-test.bat --version` 本地源码入口验证；
+- 使用 DeepSeek `deepseek-flash` 完成一次真实模型问答，退出码 0。
 
 尚未完成：
 
-- 一次真实的模型问答会话，因为当前环境没有 API Key；
 - 重新执行一次不依赖预置模型数据的全新 `npm run build`（需要能访问 models.dev 的网络环境）。
 
 ## 九、提交信息
